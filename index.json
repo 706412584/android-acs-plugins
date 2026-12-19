@@ -16,7 +16,7 @@
       "sizeBytes": 641152,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T00:44:44+08:00"
+      "updatedAt": "2026-12-20T01:13:21+08:00"
     },
     {
       "id": "sample.ai-echo-tools",
@@ -33,7 +33,7 @@
       "sizeBytes": 642132,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T00:44:44+08:00"
+      "updatedAt": "2026-12-20T01:13:21+08:00"
     },
     {
       "id": "sample.markdown-preview",
@@ -50,7 +50,7 @@
       "sizeBytes": 639604,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T00:44:44+08:00"
+      "updatedAt": "2026-12-20T01:13:21+08:00"
     }
   ]
 }
