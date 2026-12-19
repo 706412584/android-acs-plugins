@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGINS = ROOT / "plugins"
 VERIFIED = ROOT / ".github" / "verified-plugins.txt"
 INDEX = ROOT / "index.json"
+CHECKSUMS = ROOT / "checksums.txt"
 TAG = "plugins-v1"
 REPO = os.environ.get("GITHUB_REPOSITORY", "706412584/android-acs-plugins")
 
@@ -136,8 +137,15 @@ def main() -> int:
         json.dumps({"schemaVersion": 1, "plugins": entries}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    packages = sorted(
+        path for directory in PLUGINS.iterdir() if directory.is_dir() for path in directory.glob("*.cgp")
+    )
+    CHECKSUMS.write_text(
+        "".join(f"{sha256_of(package)}  {package.name}\n" for package in packages),
+        encoding="utf-8",
+    )
     if args.upload:
-        upload(sorted(path for directory in PLUGINS.iterdir() if directory.is_dir() for path in directory.glob("*.cgp")))
+        upload(packages + [CHECKSUMS])
     print(f"生成 {len(entries)} 个插件条目 → {INDEX}")
     return 0
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -39,18 +40,31 @@ def github_tags() -> list[str]:
     return [tag for tag in result.stdout.splitlines() if tag.strip()]
 
 
-def github_assets(tag: str) -> list[tuple[str, str]]:
+def github_repo() -> str:
     result = subprocess.run(
-        ["gh", "release", "view", tag, "--json", "assets", "--jq", ".assets[] | [.name, .url] | @tsv"],
+        ["gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result.stdout.strip()
+
+
+def github_assets(tag: str, repo: str) -> list[tuple[str, int, str, str]]:
+    result = subprocess.run(
+        [
+            "gh", "api", f"repos/{repo}/releases/tags/{tag}", "--jq",
+            '.assets[] | [.name, .size, (.digest // ""), .url] | @tsv',
+        ],
         capture_output=True,
         text=True,
         check=True,
     )
     assets = []
     for line in result.stdout.splitlines():
-        name, _, url = line.partition("\t")
+        name, size, digest, url = line.split("\t", 3)
         if name and url:
-            assets.append((name, url))
+            assets.append((name, int(size or 0), digest, url))
     return assets
 
 
@@ -73,16 +87,34 @@ def ensure_release(
     return str(created["id"])
 
 
-def existing_asset_names(owner: str, repo: str, token: str, release_id: str) -> set[str]:
+def existing_assets(owner: str, repo: str, token: str, release_id: str) -> dict[str, dict]:
     query = urllib.parse.urlencode({"access_token": token})
-    detail = json.loads(_req(f"{GITEE_API}/repos/{owner}/{repo}/releases/{release_id}?{query}"))
-    return {asset.get("name") for asset in detail.get("assets", [])}
+    detail = json.loads(
+        _req(f"{GITEE_API}/repos/{owner}/{repo}/releases/{release_id}/attach_files?{query}")
+    )
+    return {str(asset.get("name")): asset for asset in detail if asset.get("name")}
 
 
 def download_github_asset(url: str, dest: str, token: str) -> None:
     data = _req(url, headers={"Authorization": f"token {token}", "Accept": "application/octet-stream"})
     with open(dest, "wb") as stream:
         stream.write(data)
+
+
+def delete_gitee_asset(owner: str, repo: str, token: str, release_id: str, asset_id: str) -> None:
+    query = urllib.parse.urlencode({"access_token": token})
+    _req(
+        f"{GITEE_API}/repos/{owner}/{repo}/releases/{release_id}/attach_files/{asset_id}?{query}",
+        method="DELETE",
+    )
+
+
+def gitee_asset_sha256(url: str) -> str | None:
+    try:
+        data = _req(url, headers={"User-Agent": "android-acs-mirror"})
+    except Exception:
+        return None
+    return hashlib.sha256(data).hexdigest()
 
 
 def upload_to_gitee(owner: str, repo: str, token: str, release_id: str, path: str, name: str) -> None:
@@ -123,20 +155,39 @@ def main() -> int:
         print("GitHub 侧还没有 release，跳过附件同步")
         return 0
 
+    gh_repo = github_repo()
     existing = gitee_releases(args.owner, args.repo, gitee_token)
     uploaded = skipped = 0
     for tag in tags:
-        assets = github_assets(tag)
+        assets = github_assets(tag, gh_repo)
         if not assets:
             continue
         release_id = ensure_release(args.owner, args.repo, gitee_token, tag, existing, args.branch)
-        present = existing_asset_names(args.owner, args.repo, gitee_token, release_id)
-        for name, url in assets:
-            if name in present:
+        present = existing_assets(args.owner, args.repo, gitee_token, release_id)
+        for name, size, digest, url in assets:
+            current = present.get(name)
+            replace = current is None
+            if current is not None:
+                gitee_size = current.get("size") or 0
+                if gitee_size != size:
+                    replace = True
+                else:
+                    # Gitee API 偶尔把大小报成 0，大小相同也不能保证内容没变：
+                    # 以下载后的 sha256 与 GitHub digest 为准。
+                    remote_sha = gitee_asset_sha256(str(current.get("browser_download_url", "")))
+                    expected = digest.split(":", 1)[1] if digest.startswith("sha256:") else None
+                    replace = remote_sha is not None and expected is not None and remote_sha != expected
+            if not replace:
                 skipped += 1
                 continue
             tmp = os.path.join("/tmp", name)
             download_github_asset(url, tmp, github_token)
+            if current is not None:
+                asset_id = current.get("id")
+                if asset_id is None:
+                    os.remove(tmp)
+                    raise RuntimeError(f"Gitee 附件 {name} 缺少 id，无法替换")
+                delete_gitee_asset(args.owner, args.repo, gitee_token, release_id, str(asset_id))
             upload_to_gitee(args.owner, args.repo, gitee_token, release_id, tmp, name)
             os.remove(tmp)
             uploaded += 1
