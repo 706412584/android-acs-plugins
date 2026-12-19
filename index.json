@@ -16,7 +16,7 @@
       "sizeBytes": 641256,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T01:13:21+08:00",
+      "updatedAt": "2026-12-20T01:49:19+08:00",
       "nameZh": "AI 回声后端（示例）",
       "descriptionZh": "参考插件：通过 LlmInferenceService 贡献一个回声 LLM 后端。"
     },
@@ -35,7 +35,7 @@
       "sizeBytes": 642232,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T01:13:21+08:00",
+      "updatedAt": "2026-12-20T01:49:19+08:00",
       "nameZh": "AI 回声工具（示例）",
       "descriptionZh": "参考插件：通过 ToolSourceRegistry 贡献一个回声工具。"
     },
@@ -54,7 +54,7 @@
       "sizeBytes": 639712,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T01:13:21+08:00",
+      "updatedAt": "2026-12-20T01:49:19+08:00",
       "nameZh": "Markdown 预览（示例）",
       "descriptionZh": "参考插件：通过 EditorDecorationProvider 为 Markdown 标题与标记着色。"
     }
