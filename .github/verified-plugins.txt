@@ -1,3 +1,4 @@
 sample.ai-echo-backend
 sample.ai-echo-tools
 sample.markdown-preview
+sample.markdown-render
