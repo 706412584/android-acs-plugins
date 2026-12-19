@@ -1,0 +1,11 @@
+{
+  "id": "sample.markdown-preview",
+  "name": "Markdown Preview (Sample)",
+  "version": "1.0.0",
+  "description": "Reference plugin: tints Markdown headings and markers via EditorDecorationProvider.",
+  "author": "AndroidIDE-ACS",
+  "main_class": "com.example.markdownpreview.MarkdownPreviewPlugin",
+  "min_ide_version": "1.0.0",
+  "permissions": [],
+  "extensions": []
+}
