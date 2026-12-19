@@ -1,0 +1,43 @@
+name: Build index
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "plugins/**"
+      - "tools/build_index.py"
+      - ".github/workflows/build-index.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build index and upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/build_index.py --upload
+      - name: Commit index.json
+        run: |
+          git config user.name "android-acs-plugins-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.json
+          if git diff --cached --quiet; then
+            echo "index.json unchanged"
+          else
+            git commit -m "chore: 更新插件索引"
+            git push
+          fi

@@ -1,0 +1,53 @@
+name: Mirror to Gitee
+
+on:
+  push:
+    branches: [master]
+  workflow_run:
+    workflows: ["Build index"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-gitee
+  cancel-in-progress: false
+
+env:
+  GITEE_OWNER: wu-yongchengsvip_admin
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'workflow_run'
+      || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check token
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo "::error::缺少 GITEE_TOKEN secret"
+            exit 1
+          fi
+      - name: Push code to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          git remote add gitee "https://${GITEE_OWNER}:${GITEE_TOKEN}@gitee.com/${GITEE_OWNER}/${REPO}.git"
+          git push gitee "HEAD:master" --force
+      - name: Mirror release assets
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/mirror_gitee.py --owner "$GITEE_OWNER" --repo "${{ github.event.repository.name }}" --branch master

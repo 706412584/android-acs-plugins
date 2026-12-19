@@ -7,16 +7,16 @@
       "description": "Reference plugin: contributes an echo LLM backend through LlmInferenceService.",
       "version": "1.0.0",
       "publisher": "AndroidIDE-ACS",
-      "category": "AI",
+      "category": "",
       "homepage": "https://github.com/706412584/android-acs-plugins",
       "architectures": [],
       "permissions": [],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/ai-echo-backend.cgp",
       "sha256": "74249a90f94f7edfdc169fa12d4d18c4f191666620afc9923a4384574a61148e",
       "sizeBytes": 641152,
-      "minAppVersionCode": 1056,
+      "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T00:45:00+08:00"
+      "updatedAt": "2026-12-20T00:44:44+08:00"
     },
     {
       "id": "sample.ai-echo-tools",
@@ -24,16 +24,16 @@
       "description": "Reference plugin: contributes an echo tool through ToolSourceRegistry.",
       "version": "1.0.0",
       "publisher": "AndroidIDE-ACS",
-      "category": "AI",
+      "category": "",
       "homepage": "https://github.com/706412584/android-acs-plugins",
       "architectures": [],
       "permissions": [],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/ai-echo-tools.cgp",
       "sha256": "e50a3faedff7d1f4336b2222f26b1e2bd53122b70aee1c512b3eba414ec56393",
       "sizeBytes": 642132,
-      "minAppVersionCode": 1056,
+      "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T00:45:00+08:00"
+      "updatedAt": "2026-12-20T00:44:44+08:00"
     },
     {
       "id": "sample.markdown-preview",
@@ -41,16 +41,16 @@
       "description": "Reference plugin: tints Markdown headings and markers via EditorDecorationProvider.",
       "version": "1.0.0",
       "publisher": "AndroidIDE-ACS",
-      "category": "编辑器",
+      "category": "",
       "homepage": "https://github.com/706412584/android-acs-plugins",
       "architectures": [],
       "permissions": [],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/markdown-preview-plugin.cgp",
       "sha256": "786e3e4053f71a5e445b48bc70c1d1a07497453fcc00b0caeb809a28b60cab87",
       "sizeBytes": 639604,
-      "minAppVersionCode": 1056,
+      "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T00:45:00+08:00"
+      "updatedAt": "2026-12-20T00:44:44+08:00"
     }
   ]
 }
