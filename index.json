@@ -61,8 +61,8 @@
     {
       "id": "sample.markdown-render",
       "name": "Markdown Renderer (Sample)",
-      "description": "Reference plugin: opens Markdown files in a rendered preview screen via FileOpenExtension.",
-      "version": "1.0.0",
+      "description": "Reference plugin: renders Markdown files in an editor tab via FileOpenExtension and IdeUIService.openEditorTab.",
+      "version": "1.1.0",
       "publisher": "AndroidIDE-ACS",
       "category": "",
       "homepage": "https://github.com/706412584/android-acs-plugins",
@@ -71,13 +71,13 @@
         "filesystem.read"
       ],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/markdown-render-plugin.cgp",
-      "sha256": "f11dd7fc5632e3f2b12d952b71d4839ae23ea05c08731d7631f286ee76c13c07",
-      "sizeBytes": 651116,
+      "sha256": "44a9f03eb56971c2a28e565f00d5e393af30bc5d1047829217640555db851c14",
+      "sizeBytes": 651180,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T03:52:26+08:00",
+      "updatedAt": "2026-12-20T04:33:32+08:00",
       "nameZh": "Markdown 渲染预览（示例）",
-      "descriptionZh": "参考插件：通过 FileOpenExtension 接管 .md 文件，在插件页面中渲染排版后的 Markdown。"
+      "descriptionZh": "参考插件：通过 FileOpenExtension 接管 .md 文件，在编辑器标签页内渲染排版后的 Markdown。"
     }
   ]
 }
