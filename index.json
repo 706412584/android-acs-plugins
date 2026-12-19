@@ -57,6 +57,27 @@
       "updatedAt": "2026-12-20T01:49:19+08:00",
       "nameZh": "Markdown 预览（示例）",
       "descriptionZh": "参考插件：通过 EditorDecorationProvider 为 Markdown 标题与标记着色。"
+    },
+    {
+      "id": "sample.markdown-render",
+      "name": "Markdown Renderer (Sample)",
+      "description": "Reference plugin: opens Markdown files in a rendered preview screen via FileOpenExtension.",
+      "version": "1.0.0",
+      "publisher": "AndroidIDE-ACS",
+      "category": "",
+      "homepage": "https://github.com/706412584/android-acs-plugins",
+      "architectures": [],
+      "permissions": [
+        "filesystem.read"
+      ],
+      "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/markdown-render-plugin.cgp",
+      "sha256": "f11dd7fc5632e3f2b12d952b71d4839ae23ea05c08731d7631f286ee76c13c07",
+      "sizeBytes": 651116,
+      "minAppVersionCode": 0,
+      "trust": "verified",
+      "updatedAt": "2026-12-20T03:52:26+08:00",
+      "nameZh": "Markdown 渲染预览（示例）",
+      "descriptionZh": "参考插件：通过 FileOpenExtension 接管 .md 文件，在插件页面中渲染排版后的 Markdown。"
     }
   ]
 }
