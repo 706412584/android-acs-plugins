@@ -3,6 +3,8 @@
   "name": "Markdown Preview (Sample)",
   "version": "1.0.0",
   "description": "Reference plugin: tints Markdown headings and markers via EditorDecorationProvider.",
+  "name_zh": "Markdown 预览（示例）",
+  "description_zh": "参考插件：通过 EditorDecorationProvider 为 Markdown 标题与标记着色。",
   "author": "AndroidIDE-ACS",
   "main_class": "com.example.markdownpreview.MarkdownPreviewPlugin",
   "min_ide_version": "1.0.0",

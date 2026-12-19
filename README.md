@@ -15,6 +15,8 @@ App 内「插件管理 → 市场」读取本仓库根目录的 [`index.json`](i
   "name": "My Plugin",
   "version": "1.0.0",
   "description": "一句话说明插件做什么",
+  "name_zh": "可选：中文名称",
+  "description_zh": "可选：中文说明",
   "author": "your-name",
   "main_class": "com.example.myplugin.MyPlugin",
   "min_ide_version": "1.0.0",
@@ -24,6 +26,8 @@ App 内「插件管理 → 市场」读取本仓库根目录的 [`index.json`](i
 ```
 
 构建方式见 AndroidIDE-ACS 的 `docs/PLUGIN_AUTHORING.md`（`./gradlew assemblePlugin`）。
+可选的中文字段 `name_zh` / `description_zh` 会在生成 `index.json` 时写入
+`nameZh` / `descriptionZh`，中文环境下 App 的市场与插件管理页优先显示它们。
 
 ## 投稿方式
 

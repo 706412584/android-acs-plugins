@@ -42,6 +42,9 @@ def validate(directory: Path) -> int:
     version = str(manifest["version"]).strip()
     if not SEMVER_RE.fullmatch(version):
         return fail(f"version 不是语义化版本：{version}")
+    for field in ("name_zh", "description_zh"):
+        if field in manifest and not isinstance(manifest[field], str):
+            return fail(f"plugin.json 的 {field} 必须是字符串")
 
     packages = sorted(directory.glob("*.cgp"))
     if len(packages) != 1:

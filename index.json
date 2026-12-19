@@ -12,11 +12,13 @@
       "architectures": [],
       "permissions": [],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/ai-echo-backend.cgp",
-      "sha256": "74249a90f94f7edfdc169fa12d4d18c4f191666620afc9923a4384574a61148e",
-      "sizeBytes": 641152,
+      "sha256": "15bb767dfec6226c4e510a849c9c08368bbefcce25f45be161e758071d58bfd5",
+      "sizeBytes": 641256,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T01:13:21+08:00"
+      "updatedAt": "2026-12-20T01:13:21+08:00",
+      "nameZh": "AI 回声后端（示例）",
+      "descriptionZh": "参考插件：通过 LlmInferenceService 贡献一个回声 LLM 后端。"
     },
     {
       "id": "sample.ai-echo-tools",
@@ -29,11 +31,13 @@
       "architectures": [],
       "permissions": [],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/ai-echo-tools.cgp",
-      "sha256": "e50a3faedff7d1f4336b2222f26b1e2bd53122b70aee1c512b3eba414ec56393",
-      "sizeBytes": 642132,
+      "sha256": "2427694865ff427afa7918d7d928c5d2dc4a347fa4268036658de014dfce100d",
+      "sizeBytes": 642232,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T01:13:21+08:00"
+      "updatedAt": "2026-12-20T01:13:21+08:00",
+      "nameZh": "AI 回声工具（示例）",
+      "descriptionZh": "参考插件：通过 ToolSourceRegistry 贡献一个回声工具。"
     },
     {
       "id": "sample.markdown-preview",
@@ -46,11 +50,13 @@
       "architectures": [],
       "permissions": [],
       "downloadUrl": "https://github.com/706412584/android-acs-plugins/releases/download/plugins-v1/markdown-preview-plugin.cgp",
-      "sha256": "786e3e4053f71a5e445b48bc70c1d1a07497453fcc00b0caeb809a28b60cab87",
-      "sizeBytes": 639604,
+      "sha256": "f2e73202b18be3d46f21982afca80ba3bdfd020787b5b07e3626776642bc18b7",
+      "sizeBytes": 639712,
       "minAppVersionCode": 0,
       "trust": "verified",
-      "updatedAt": "2026-12-20T01:13:21+08:00"
+      "updatedAt": "2026-12-20T01:13:21+08:00",
+      "nameZh": "Markdown 预览（示例）",
+      "descriptionZh": "参考插件：通过 EditorDecorationProvider 为 Markdown 标题与标记着色。"
     }
   ]
 }

@@ -70,25 +70,28 @@ def build_entries() -> list[dict]:
         plugin_id = str(manifest.get("id", "")).strip()
         if plugin_id != directory.name:
             raise SystemExit(f"{directory} 与包内 id {plugin_id} 不一致")
-        entries.append(
-            {
-                "id": plugin_id,
-                "name": manifest.get("name", plugin_id),
-                "description": manifest.get("description", ""),
-                "version": manifest.get("version", ""),
-                "publisher": manifest.get("author", ""),
-                "category": manifest.get("category", ""),
-                "homepage": f"https://github.com/{REPO}",
-                "architectures": manifest.get("architectures", []),
-                "permissions": manifest.get("permissions", []),
-                "downloadUrl": f"https://github.com/{REPO}/releases/download/{TAG}/{package.name}",
-                "sha256": sha256_of(package),
-                "sizeBytes": package.stat().st_size,
-                "minAppVersionCode": int(manifest.get("min_app_version_code", 0) or 0),
-                "trust": "verified" if plugin_id in trusted else "community",
-                "updatedAt": updated_at(directory),
-            }
-        )
+        entry = {
+            "id": plugin_id,
+            "name": manifest.get("name", plugin_id),
+            "description": manifest.get("description", ""),
+            "version": manifest.get("version", ""),
+            "publisher": manifest.get("author", ""),
+            "category": manifest.get("category", ""),
+            "homepage": f"https://github.com/{REPO}",
+            "architectures": manifest.get("architectures", []),
+            "permissions": manifest.get("permissions", []),
+            "downloadUrl": f"https://github.com/{REPO}/releases/download/{TAG}/{package.name}",
+            "sha256": sha256_of(package),
+            "sizeBytes": package.stat().st_size,
+            "minAppVersionCode": int(manifest.get("min_app_version_code", 0) or 0),
+            "trust": "verified" if plugin_id in trusted else "community",
+            "updatedAt": updated_at(directory),
+        }
+        for index_key, manifest_key in (("nameZh", "name_zh"), ("descriptionZh", "description_zh")):
+            value = str(manifest.get(manifest_key, "") or "").strip()
+            if value:
+                entry[index_key] = value
+        entries.append(entry)
     return entries
 
 

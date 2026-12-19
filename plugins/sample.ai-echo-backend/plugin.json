@@ -3,6 +3,8 @@
   "name": "AI Echo Backend (Sample)",
   "version": "1.0.0",
   "description": "Reference plugin: contributes an echo LLM backend through LlmInferenceService.",
+  "name_zh": "AI 回声后端（示例）",
+  "description_zh": "参考插件：通过 LlmInferenceService 贡献一个回声 LLM 后端。",
   "author": "AndroidIDE-ACS",
   "main_class": "com.example.aiecho.EchoBackendPlugin",
   "min_ide_version": "1.0.0",
